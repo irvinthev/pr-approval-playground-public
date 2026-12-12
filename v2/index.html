@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Risk assessment — updated location</title></head>
+<body><main><h1>The risk assessment has moved</h1><p>The previous nine-risk assessor has been superseded by the SDLC-wide assessment. Historical risk links open the corresponding fictional reference record; they do not carry forward an assessment result or preselect your environment.</p><p><a href="./sdlc-assessment.html">Open the SDLC-wide assessment</a> · <a href="./risk-control-library.html">Browse the risk and control library</a></p></main>
+<script>
+const risk=new URLSearchParams(location.search).get('risk');
+location.replace(/^R0[1-9]$/.test(risk||'')?'./risk-control-library.html#'+risk:'./sdlc-assessment.html');
+</script></body></html>
