@@ -49,12 +49,24 @@ function supportedRedirect(file,fragment){
 function localDestinationExists(file,fragment){
  if(!fs.existsSync(path.join(root,file)))return false;
  if(!fragment||read(file).includes('id="'+fragment+'"'))return true;
+ // The current risk library renders card IDs from the shared catalog, not static HTML.
+ if(file==='v2/risk-control-library.html'&&/^R(?:0[1-9]|1\d|2[01])$/.test(fragment)){
+  const html=fs.readFileSync(path.join(root,file),'utf8');
+  const data=fs.readFileSync(path.join(root,'v2/sdlc-risk-data.js'),'utf8');
+  const records=JSON.parse(data.match(/window\.SDLCRiskRecords=(\[[\s\S]*?\]);/)[1]);
+  return records.filter(r=>r.id===fragment).length===1&&html.includes('src="./sdlc-risk-data.js"')&&html.includes("'<article id=\"'+esc(r.id)+'\"")&&html.includes('records.some(r=>r.id===targetRisk)')&&html.includes('document.getElementById(targetRisk)');
+ }
  if(fragment==='guided-investigation'&&primary.includes(file)&&fs.readFileSync(path.join(root,file),'utf8').includes('src="./guided-investigation.js"')&&fs.readFileSync(path.join(root,'guided-investigation.js'),'utf8').includes("root.id = 'guided-investigation'"))return true;
  const redirect=supportedRedirect(file,fragment);if(!redirect)return false;
  const target=new URL(redirect,'https://example.test/'+file),destination=decodeURIComponent(target.pathname.slice(1));
  return target.origin==='https://example.test'&&fs.existsSync(path.join(root,destination))&&(!target.hash||read(destination).includes('id="'+decodeURIComponent(target.hash.slice(1))+'"'));
 }
 test('static local links and supported redirect aliases resolve to real destinations',()=>{for(const page of pages){for(const match of read(page).matchAll(/href="([^"]+)"/g)){const u=new URL(match[1],'https://example.test/'+page);if(u.origin!=='https://example.test')continue;const file=decodeURIComponent(u.pathname.slice(1)),id=decodeURIComponent(u.hash.slice(1));assert.ok(localDestinationExists(file,id),page+' → '+match[1]);}}});
+test('Dynamic risk anchors must be backed by actual current records',()=>{
+ assert.ok(localDestinationExists('v2/risk-control-library.html','R01'));
+ assert.ok(localDestinationExists('v2/risk-control-library.html','R21'));
+ for(const id of ['R00','R22','invalid','R01%23x'])assert.equal(localDestinationExists('v2/risk-control-library.html',id),false,id);
+});
 test('legacy Assurance redirects are bounded and missing destinations still fail',()=>{
  for(const id of ['rcm-preview-list','assurance-safeguards','rcm-dependencies','rcm-binding','rcm-independence','rcm-artifacts','testing-guide','example-rcm','framework-crosswalk','failure-scenarios','industry-challenge','challenge-domain-source'])assert.ok(localDestinationExists('independent-assurance.html',id),id);
  assert.equal(localDestinationExists('independent-assurance.html','not-a-real-fragment'),false);
