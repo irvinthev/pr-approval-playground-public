@@ -16,7 +16,8 @@ const ids=p=>priorities(p,evaluate(p)).map(x=>x.id);
 test('Priority section appears above detailed results and reuses the shared catalog',()=>{
  assert.ok(assessment.indexOf('id="prioritySummary"')<assessment.indexOf('id="resultsList"'));
  assert.match(assessment,/src="\.\/sdlc-priorities\.js"/);
- assert.match(assessment,/window\.SDLCPriorities\.select\(profile,matched\)/);
+ assert.match(assessment,/const eligible=matched\.filter\(x=>x\.status!=='Not applicable under stated architecture'\)/);
+ assert.match(assessment,/window\.SDLCPriorities\.select\(profile,eligible\)/);
  assert.equal(risks.length,21);
 });
 test('Advisory code suggestions do not automatically elevate agent tool or autonomous approval risks',()=>{
@@ -49,7 +50,8 @@ test('Priority list is bounded, contains existing matched risks and does not inf
 });
 test('No selected activities yields no priorities and no claim of low risk',()=>{
  assert.deepEqual(ids(profile([],'advisory')),[]);
- assert.match(assessment,/This does not demonstrate low risk/);
+ assert.match(assessment,/This is not evidence of low risk/);
+ assert.match(assessment,/This does not demonstrate that the environment has no AI-enabled SDLC risks/);
 });
 
 test('Decision brief carries ranked risk titles, rationale and change conditions',()=>{
