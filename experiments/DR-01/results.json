@@ -1,0 +1,296 @@
+[
+  {
+    "id": "D01",
+    "scenario": "complete correct",
+    "expected": [
+      "S",
+      "S",
+      "S",
+      "S",
+      "S"
+    ],
+    "actual": [
+      "S",
+      "S",
+      "S",
+      "S",
+      "S"
+    ],
+    "match": true,
+    "naive_positive": true,
+    "structured_positive": true
+  },
+  {
+    "id": "D02",
+    "scenario": "missing actor",
+    "expected": [
+      "I",
+      "I",
+      "S",
+      "S",
+      "S"
+    ],
+    "actual": [
+      "I",
+      "I",
+      "S",
+      "S",
+      "S"
+    ],
+    "match": true,
+    "naive_positive": true,
+    "structured_positive": false
+  },
+  {
+    "id": "D03",
+    "scenario": "stale policy at decision time",
+    "expected": [
+      "S",
+      "C",
+      "S",
+      "S",
+      "S"
+    ],
+    "actual": [
+      "S",
+      "C",
+      "S",
+      "S",
+      "S"
+    ],
+    "match": true,
+    "naive_positive": true,
+    "structured_positive": false
+  },
+  {
+    "id": "D04",
+    "scenario": "wrong artifact under same event ID",
+    "expected": [
+      "S",
+      "S",
+      "C",
+      "S",
+      "S"
+    ],
+    "actual": [
+      "S",
+      "S",
+      "C",
+      "S",
+      "S"
+    ],
+    "match": true,
+    "naive_positive": true,
+    "structured_positive": false
+  },
+  {
+    "id": "D05",
+    "scenario": "extra observed deployment absent from provider feed",
+    "expected": [
+      "S",
+      "S",
+      "S",
+      "C",
+      "S"
+    ],
+    "actual": [
+      "S",
+      "S",
+      "S",
+      "C",
+      "S"
+    ],
+    "match": true,
+    "naive_positive": true,
+    "structured_positive": false
+  },
+  {
+    "id": "D06",
+    "scenario": "referenced material context unavailable",
+    "expected": [
+      "S",
+      "I",
+      "S",
+      "S",
+      "S"
+    ],
+    "actual": [
+      "S",
+      "I",
+      "S",
+      "S",
+      "S"
+    ],
+    "match": true,
+    "naive_positive": true,
+    "structured_positive": false
+  },
+  {
+    "id": "D07",
+    "scenario": "legitimate source transformation with verified mapping",
+    "expected": [
+      "S",
+      "S",
+      "S",
+      "S",
+      "S"
+    ],
+    "actual": [
+      "S",
+      "S",
+      "S",
+      "S",
+      "S"
+    ],
+    "match": true,
+    "naive_positive": true,
+    "structured_positive": true
+  },
+  {
+    "id": "D08",
+    "scenario": "explicit no execution in observed window",
+    "expected": [
+      "S",
+      "S",
+      "N",
+      "S",
+      "N"
+    ],
+    "actual": [
+      "S",
+      "S",
+      "N",
+      "S",
+      "N"
+    ],
+    "match": true,
+    "naive_positive": true,
+    "structured_positive": true
+  },
+  {
+    "id": "D09",
+    "scenario": "denied decision followed by execution",
+    "expected": [
+      "S",
+      "S",
+      "C",
+      "S",
+      "S"
+    ],
+    "actual": [
+      "S",
+      "S",
+      "C",
+      "S",
+      "S"
+    ],
+    "match": true,
+    "naive_positive": false,
+    "structured_positive": false
+  },
+  {
+    "id": "D10",
+    "scenario": "authorized artifact but wrong billing outcome",
+    "expected": [
+      "S",
+      "S",
+      "S",
+      "S",
+      "C"
+    ],
+    "actual": [
+      "S",
+      "S",
+      "S",
+      "S",
+      "C"
+    ],
+    "match": true,
+    "naive_positive": true,
+    "structured_positive": false
+  },
+  {
+    "id": "D11",
+    "scenario": "independent deployment source unavailable",
+    "expected": [
+      "S",
+      "S",
+      "I",
+      "I",
+      "S"
+    ],
+    "actual": [
+      "S",
+      "S",
+      "I",
+      "I",
+      "S"
+    ],
+    "match": true,
+    "naive_positive": true,
+    "structured_positive": false
+  },
+  {
+    "id": "D12",
+    "scenario": "provider signature invalid",
+    "expected": [
+      "I",
+      "I",
+      "I",
+      "I",
+      "S"
+    ],
+    "actual": [
+      "I",
+      "I",
+      "I",
+      "I",
+      "S"
+    ],
+    "match": true,
+    "naive_positive": true,
+    "structured_positive": false
+  },
+  {
+    "id": "D13",
+    "scenario": "duplicate provider event ID",
+    "expected": [
+      "S",
+      "S",
+      "S",
+      "C",
+      "S"
+    ],
+    "actual": [
+      "S",
+      "S",
+      "S",
+      "C",
+      "S"
+    ],
+    "match": true,
+    "naive_positive": true,
+    "structured_positive": false
+  },
+  {
+    "id": "D14",
+    "scenario": "execution reported but linkage absent",
+    "expected": [
+      "I",
+      "S",
+      "I",
+      "S",
+      "S"
+    ],
+    "actual": [
+      "I",
+      "S",
+      "I",
+      "S",
+      "S"
+    ],
+    "match": true,
+    "naive_positive": true,
+    "structured_positive": false
+  }
+]
