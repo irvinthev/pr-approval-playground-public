@@ -15,7 +15,7 @@ test('Current learning, engineering and assessment routes lead to the shared lib
   assert.match(assess,/href="\.\/field-guide\.html"/);
   assert.match(assess,/href="\.\/risk-control-library\.html"/);
 });
-test('Every original engineering risk links to its shared reference record',()=>{
+test('Every original engineering risk links to related current reference records without assuming identical IDs',()=>{
   for(let i=1;i<=9;i++){
     const id='R0'+i;
     assert.equal(records.filter(r=>r.id===id&&r.type==='original').length,1);
@@ -23,7 +23,9 @@ test('Every original engineering risk links to its shared reference record',()=>
     assert.ok(article,id);
     assert.match(article,/What Engineering could build or configure/);
     assert.match(article,/How to test it/);
-    assert.ok(article.includes('href="./risk-control-library.html#'+id+'"'),id);
+    const related=id==='R07'?['R09','R21']:id==='R09'?['R12']:[id];
+    for(const target of related){assert.equal(records.filter(r=>r.id===target).length,1,target);assert.ok(article.includes('href="./risk-control-library.html#'+target+'"'),id+' → '+target);}
+    if(id==='R07'||id==='R09'){assert.match(article,/not the current/);assert.ok(!article.includes('href="./risk-control-library.html#'+id+'"'));}
   }
 });
 test('Three scenarios preserve distinct human authority',()=>{
@@ -45,7 +47,7 @@ test('Compatibility route preserves original risk references without inferring a
   }
   for(let i=1;i<=9;i++){
     const id='R0'+i,targets=[];run({search:'?risk='+id,replace:x=>targets.push(x)});
-    assert.deepEqual(targets,['./risk-control-library.html#'+id]);
+    assert.deepEqual(targets,[id==='R07'||id==='R09'?'./nondeterministic-audit.html#risk-'+id:'./risk-control-library.html#'+id]);
   }
   assert.match(compatibility,/do not carry forward an assessment result or preselect your environment/);
 });
