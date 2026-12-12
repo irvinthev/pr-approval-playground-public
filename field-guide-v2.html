@@ -314,7 +314,7 @@ main{max-width:1400px;margin:auto;padding:0 36px 72px}.page{display:block}.js .p
 .fg-overview-method{border:1px solid #d6e4eb;background:#fff;border-radius:17px;padding:25px 28px;margin:22px 0 28px;box-shadow:0 4px 15px rgba(17,36,54,.03)}
 .fg-overview-method h2{font-size:clamp(23px,2.3vw,30px);line-height:1.17;letter-spacing:-.025em;margin:10px 0}
 .fg-overview-method>p{color:#365165;line-height:1.65;max-width:1000px;margin:9px 0 15px}
-.fg-method-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:20px}
+.fg-method-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:20px}
 .fg-method-steps>div{background:#f2f7f8;border:1px solid #dce8ea;padding:15px 13px;border-radius:10px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .fg-method-steps span{font-size:11px;letter-spacing:.11em;color:#1a7f92;font-weight:850}
 .fg-method-steps strong{font-size:14px;line-height:1.3}
@@ -390,12 +390,16 @@ main{max-width:1400px;margin:auto;padding:0 36px 72px}.page{display:block}.js .p
 <div class="kicker">WHY THIS GUIDE EXISTS</div>
 <h2 id="fg-method-heading">From governance principles to engineering decisions</h2>
 <p>NIST AI RMF, NIST SSDF and related guidance offer useful foundations for managing AI and software-delivery risk. The challenge is applying those principles to a specific workflow: <strong>what AI may decide or execute, what limits its authority, and what evidence supports reliance.</strong></p>
-<div aria-label="Field Guide method" class="fg-method-steps">
-<div><span>01</span><strong>Objective &amp; exposure</strong><small>What are we trying to improve, and what could be affected?</small></div>
-<div><span>02</span><strong>Decision authority</strong><small>What does AI advise, decide or execute—and who is accountable?</small></div>
-<div><span>03</span><strong>Enforcement</strong><small>What actually restricts actions, including alternate routes?</small></div>
-<div><span>04</span><strong>Evidence &amp; adaptation</strong><small>How do we establish outcomes, detect failures and respond?</small></div>
+<div aria-label="Field Guide method" class="fg-method-steps" data-methodology-version="0.2.1">
+<div data-method-step="1"><span>01</span><strong>Understand the capability</strong><small>Trace the actual workflow, tools, effective permissions, downstream effects and accountable owner.</small></div>
+<div data-method-step="2"><span>02</span><strong>Establish permissible autonomy</strong><small>Define authorized actions, targets, exclusions and enforceable limits; resolve material unknowns.</small></div>
+<div data-method-step="3"><span>03</span><strong>Assess risk and consequences</strong><small>Consider actual exposure, shared failures, reversibility, scale and uncertainty.</small></div>
+<div data-method-step="4"><span>04</span><strong>Evaluate safeguards and alternatives</strong><small>Choose relevant control objectives, enforceable boundaries and independently governed validation.</small></div>
+<div data-method-step="5"><span>05</span><strong>Validate assertions</strong><small>Test the judgments and controls relied upon; distinguish design, implementation and operating evidence.</small></div>
+<div data-method-step="6"><span>06</span><strong>Conclude and govern ongoing reliance</strong><small>Separate the evidence conclusion, assessor recommendation and management decision; monitor and revalidate.</small></div>
 </div>
+<p>Human authorization establishes or materially changes business intent. Within authorized boundaries, AI may exercise delegated discretion where the relevant safeguards and evidence support it. Independence is demonstrated by effective authority, not team names or model counts.</p>
+<p>The six steps are an iterative assessment method, not six approval gates. Use proportionate evidence depth and reuse applicable common controls. This working methodology is not a verified assurance conclusion or a production authorization.</p>
 <p class="fg-method-ownership"><strong>Shared challenge, different responsibilities:</strong> Engineering owns implementation and operation; accountable business or technology leadership owns consequential risk decisions within delegated authority; Security and GRC provide requirements and challenge; Internal Audit independently evaluates what the evidence supports.</p>
 </section>
 <div class="fg-overview-example card flat">
