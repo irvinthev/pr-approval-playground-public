@@ -1,4 +1,10 @@
-# PR Approval Playground
+# The Autonomous SDLC — Public Research Preview v0.2.1
+
+An evidence-informed working draft for evaluating and enabling responsible AI autonomy in software engineering. This preview invites practitioner feedback; it is not an independently validated methodology, certification, or assurance opinion. Examples and experiments are fictional or synthetic. Do not submit confidential information.
+
+[Field Guide](https://ai-sdlc-challenge-agent.vercel.app) · [Assessment record](docs/autonomy-assessment-record.md) · [Practitioner exercises](docs/practitioner-validation-packets.md) · [DR-01 reproduction](experiments/DR-01/README.md) · [Scope and limitations](docs/release-candidate-reconciliation.md).
+
+## Historical playground documentation
 
 A **fictional, public-safe, interactive demonstration** of automated pull-request approval, security boundaries, and deployment integrity.
 
