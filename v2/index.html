@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Risk assessment — updated location</title></head>
+<body><main><h1>The risk assessment has moved</h1><p>The previous nine-risk assessor has been superseded by the SDLC-wide assessment. Historical risk links open a related fictional reference record; ambiguous legacy R07 and R09 links retain their original engineering reference and explain current mappings; they do not carry forward an assessment result or preselect your environment.</p><p><a href="./sdlc-assessment.html">Open the SDLC-wide assessment</a> · <a href="./risk-control-library.html">Browse the risk and control library</a></p></main>
+<script>
+const risk=new URLSearchParams(location.search).get('risk');
+const ambiguous=risk==='R07'||risk==='R09';
+location.replace(ambiguous?'./nondeterministic-audit.html#risk-'+risk:/^R0[1-9]$/.test(risk||'')?'./risk-control-library.html#'+risk:'./sdlc-assessment.html');
+</script></body></html>

@@ -44,8 +44,8 @@ test('External-data exposure requires confirmation of egress',()=>{
  const x=evaluate(profile(['review'])).find(x=>x.risk.id==='R06');
  assert.ok(x.conditions.some(c=>c.includes('external')));
 });
-test('New risks do not claim the legacy assessor provides a risk score',()=>{
- assert.match(library,/environment assessment currently supports R01–R09/);
+test('New risks do not claim the shared assessor provides a validated risk score',()=>{
+ assert.match(library,/does not assign a validated risk score/);
  assert.match(assessment,/not verified exposure/);
  assert.match(assessment,/not a calculated risk score|NOT a calculated risk score/);
 });

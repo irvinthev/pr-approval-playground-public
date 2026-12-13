@@ -14,12 +14,13 @@ test('Every record preserves engineering and assurance detail',()=>{
  for(const r of records)for(const key of ['objective','securityBoundary','approaches','negativeTest','evidence','incidentResponse','sourceStatement'])assert.ok(r[key],r.id+' missing '+key);
 });
 test('Library linked from all V2 preview sections',()=>{
- for(const n of ['index.html','learn.html','nondeterministic-audit.html'])assert.match(get(n),/href="\.\/risk-control-library\.html"/);
+ for(const n of ['index.html','learn.html','nondeterministic-audit.html','field-guide.html','sdlc-assessment.html','assurance.html'])assert.match(get(n),/href="\.\/risk-control-library\.html"/);
 });
-test('Assessor links are scoped to original nine risks',()=>{
- assert.match(library,/r.type==='original'\?'<a class=/);
- assert.match(library,/environment assessment currently supports R01–R09/);
- assert.match(get('index.html'),/new URLSearchParams\(location.search\).get\("risk"\)/);
+test('Shared library links to SDLC-wide assessment without implying verified risk scoring',()=>{
+ assert.match(library,/href="\.\/sdlc-assessment\.html"/);
+ assert.match(library,/does not assign a validated risk score/);
+ assert.match(library,/records\.some\(r=>r\.id===targetRisk\)/);
+ assert.match(get('sdlc-assessment.html'),/src="\.\/sdlc-risk-data\.js"/);
 });
 test('Public library contains no identified private identifiers',()=>{
  for(const token of ['TEM-607','Appboy','Braze','SRC-001','GRC-3735'])assert.ok(!(library+data).includes(token),token);

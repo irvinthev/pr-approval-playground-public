@@ -1,0 +1,15 @@
+D01 SSSSS MATCH naive=True structured=True
+D02 IISSS MATCH naive=True structured=False
+D03 SCSSS MATCH naive=True structured=False
+D04 SSCSS MATCH naive=True structured=False
+D05 SSSCS MATCH naive=True structured=False
+D06 SISSS MATCH naive=True structured=False
+D07 SSSSS MATCH naive=True structured=True
+D08 SSNSN MATCH naive=True structured=True
+D09 SSCSS MATCH naive=False structured=False
+D10 SSSSC MATCH naive=True structured=False
+D11 SSIIS MATCH naive=True structured=False
+D12 IIIIS MATCH naive=True structured=False
+D13 SSSCS MATCH naive=True structured=False
+D14 ISISS MATCH naive=True structured=False
+matched 14 / 14 naive positives 13 structured positives 3
