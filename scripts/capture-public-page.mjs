@@ -114,13 +114,6 @@ async function runCase(label, path, viewportName, viewport, scenario) {
       check(await rows.count()===0 && await page.locator('#empty').isVisible(),'Search empty state failed');
       await page.goto(new URL('v2/risk-control-library.html#R14',base).toString(),{waitUntil:'networkidle'});
       check(await page.locator('#R14-details').isVisible() && await rows.count()===21,'Direct risk link did not restore expanded context');
-      await page.locator('#R14').getByRole('tab',{name:'Challenge & testing',exact:true}).click();
-      await Promise.all([page.waitForURL('**/assurance.html?risk=R14#AS-03'),page.locator('#R14').getByRole('link',{name:'Explore relevant assurance guidance →'}).click()]);
-      check(await page.locator('#AS-03').evaluate(el=>el.open && el.closest('.assurance-cluster').open),'Assurance domain did not open');
-      check(await page.locator('#investigation-context').innerText().then(t=>t.includes('R14')),'Assurance risk context lost');
-      await page.locator('#AS-03').getByRole('link',{name:'R14',exact:true}).click();
-      await page.waitForURL('**/risk-control-library.html?risk=R14#R14');
-      check(await page.locator('#R14-details').isVisible(),'Assurance return did not expand R14');
       await page.locator('#q').fill('R14');
       check(await page.locator('#R14-details').isVisible(),'Expanded risk context not preserved in a matching filter');
       await page.locator('#q').fill('');
@@ -142,6 +135,15 @@ async function runCase(label, path, viewportName, viewport, scenario) {
       check(await rows.count()===7,'Relevance filter failed');
       await page.locator('#relevance').selectOption('all');
       check(await rows.count()===21,'Clear relevance failed');
+      await page.locator('#R14').getByRole('tab',{name:'Challenge & testing',exact:true}).click();
+      await Promise.all([page.waitForURL('**/assurance.html?risk=R14#AS-03'),page.locator('#R14').getByRole('link',{name:'Explore relevant assurance guidance →'}).click()]);
+      check(await page.locator('#AS-03').evaluate(el=>el.open && el.closest('.assurance-cluster').open),'Assurance domain did not open');
+      await page.waitForLoadState('networkidle');
+      await page.locator('.domain-focus strong').filter({hasText:'Investigating R14'}).waitFor({state:'visible'});
+      check(await page.locator('#evidence-risk').inputValue()==='R14','Assurance risk context lost');
+      await page.locator('#AS-03').getByRole('link',{name:'R14',exact:true}).click();
+      await page.waitForURL('**/risk-control-library.html?risk=R14#R14');
+      await page.locator('#R14-details').waitFor({state:'visible'});
       checks.push('21 IDs, six contextual tabs, keyboard selection, assurance R14→AS-03→R14 navigation, search/empty state, direct risk deep link, six keyboard stage selections and forward Tab, relevance filter, responsive column count');
     }
     // Public worked-assessment gallery: exercise each scenario/view/stage
