@@ -33,14 +33,50 @@ body[data-fg-page="library"] .stage-cluster[open]>.stage-cluster-content{backgro
  body[data-fg-page="library"] .stage-cluster-previews{font-size:12px}
  body[data-fg-page="library"] .stage-cluster-content{padding:8px}
 }
-</style><link rel="stylesheet" href="./field-guide-readability.css"></head><body data-fg-page="library">
+</style><link rel="stylesheet" href="./field-guide-readability.css"><style>
+/* Prototype only: register first, evidence on demand. */
+body[data-fg-page="library"] .lifecycle{padding:15px;margin:14px 0}
+#stageGrid{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+body[data-fg-page="library"] #stageGrid button{display:inline-flex;flex-direction:row;align-items:center;gap:6px;min-height:38px;padding:7px 10px;border-radius:8px}
+body[data-fg-page="library"] #stageGrid strong{font-size:13px}
+body[data-fg-page="library"] .toolbar{padding:13px;margin:14px 0;gap:11px}
+#q{width:100%;min-width:0}
+#stageWrapper{display:none}
+.register{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:white}
+.register-head,.register-row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.45fr) minmax(0,1.15fr) 100px;align-items:start}
+.register-head{background:#e7f1f3;color:#24495b;font-weight:750;font-size:13px}
+.register-head>div,.register-row>div{padding:12px 14px;min-width:0;overflow-wrap:anywhere}
+body[data-fg-page="library"] .register article{border:0;border-top:1px solid var(--line);border-radius:0;overflow:visible}
+body[data-fg-page="library"] .register article h2{font-size:16px;line-height:1.4;margin:4px 0}
+.register-row p{margin:0;font-size:14px;line-height:1.6}
+.register-row .class-tag{margin-top:4px}
+.register-row .explore{cursor:pointer;font:inherit;font-size:13px;font-weight:700;color:#14656c;padding:9px 12px;border:1px solid #b6cdd4;border-radius:7px;background:#fff;white-space:nowrap}
+.register-row .explore[aria-expanded=true]{background:#eaf6f5}
+.detail-panel{padding:18px 20px;background:#f7fbfc;border-top:1px solid var(--line)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.tabs button{font:inherit;font-size:13px;color:#31586a;border:1px solid #c3d7dc;background:white;border-radius:7px;padding:8px 10px;cursor:pointer}
+.tabs button[aria-selected=true]{color:white;background:#127d80;border-color:#127d80}
+.detail-panel [hidden]{display:none!important}
+.mobile-label{display:none}
+@media(max-width:760px){
+ .register{background:none;border:0;border-radius:0;display:grid;gap:12px}
+ .register-head{display:none}
+ body[data-fg-page="library"] .register article{background:white;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+ .register-row{display:grid;grid-template-columns:minmax(0,1fr)}
+ .register-row>div{padding:9px 14px}
+ .register-row>div+div{border-top:1px solid #eef3f5}
+ .mobile-label{display:block;color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+ .detail-panel{padding:14px}
+ .detail-panel .columns{grid-template-columns:minmax(0,1fr)}
+}
+</style></head><body data-fg-page="library">
 <header class="top"><div class="wrap"><span class="brand">AI-ENABLED SDLC · PLAYGROUND</span><nav aria-label="Field Guide"><a href="./field-guide.html">Field Guide</a><a href="./sdlc-assessment.html">Risk Assessment</a><a href="./risk-control-library.html" aria-current="page">Risk &amp; Control Library</a><a href="./assurance.html">Assurance</a></nav></div></header>
 <main class="wrap"><section class="hero"><div class="eyebrow">Full reference · fictional public examples</div><h1>Risk &amp; Control Library</h1><p>Explore 21 fictional risks across the AI-enabled SDLC. Distinguish failure origin from conditional applicability and downstream impacts, then challenge architectures, safeguards and evidence. This remains an illustrative teaching reference, not a validated comprehensive risk inventory.</p><p><a class="btn" href="./sdlc-assessment.html">Assess your AI-enabled SDLC environment</a></p></section>
 <div class="warning"><strong>Source boundary:</strong> This public educational library preserves nine original fictional PR-approval records and adds twelve newly authored hypothetical SDLC scenarios. It is <strong>not</strong> the private AI Auto Approve register, a company risk inventory, verified implementation, or an approved control framework. Examples are illustrative and must be validated in the actual environment.</div>
-<section class="lifecycle" aria-label="SDLC areas"><div class="lifecycle-header"><strong>Explore by engineering activity</strong><span>Choose where the failure occurs. Additional stages only apply under stated conditions.</span></div><div class="stage-grid" id="stageGrid"></div></section>
-<div class="toolbar"><div class="search"><label for="q">Search risks, AI failure paths, tests and safeguards</label><input id="q" type="search" placeholder="e.g. stale approval, GitHub, false negative"></div><div><label for="domain">Risk theme</label><select id="domain"><option value="all">All themes</option><option value="AI decision reliability">AI decision reliability</option><option value="Change &amp; configuration integrity">Change &amp; configuration integrity</option><option value="Data &amp; trust boundaries">Data &amp; trust boundaries</option><option value="Delegated authority">Delegated authority</option><option value="Evaluation &amp; test quality">Evaluation &amp; test quality</option><option value="Evidence &amp; observability">Evidence &amp; observability</option><option value="Generated artifact quality">Generated artifact quality</option><option value="Identity &amp; permissions">Identity &amp; permissions</option><option value="Operational autonomy &amp; recovery">Operational autonomy &amp; recovery</option><option value="Release &amp; production integrity">Release &amp; production integrity</option><option value="Requirements &amp; design">Requirements &amp; design</option><option value="Review accountability">Review accountability</option><option value="Untrusted instructions">Untrusted instructions</option></select></div><div><label for="stage">SDLC stage</label><select id="stage"><option value="all">All stages</option><option value="Design &amp; planning">Design &amp; planning</option><option value="Coding &amp; tool execution">Coding &amp; tool execution</option><option value="Testing &amp; validation">Testing &amp; validation</option><option value="Review &amp; approval">Review &amp; approval</option><option value="Build &amp; release">Build &amp; release</option><option value="Production &amp; operations">Production &amp; operations</option></select></div><div><label for="relevance">AI relevance</label><select id="relevance"><option value="all">All types</option><option value="Agent-specific">Agent-specific</option><option value="AI-amplified">AI-amplified</option><option value="Foundational dependency">Foundational dependency</option></select></div><div class="stats" id="count" aria-live="polite"></div></div>
+<section class="lifecycle" aria-label="SDLC areas"><div class="lifecycle-header"><strong>Explore by engineering activity</strong><span>All risks are shown initially. Filter by failure origin or conditional applicability.</span></div><div class="stage-grid" id="stageGrid"></div></section>
+<div class="toolbar"><div class="search"><label for="q">Search risks, AI failure paths, tests and safeguards</label><input id="q" type="search" placeholder="e.g. stale approval, GitHub, false negative"></div><div><label for="domain">Risk theme</label><select id="domain"><option value="all">All themes</option><option value="AI decision reliability">AI decision reliability</option><option value="Change &amp; configuration integrity">Change &amp; configuration integrity</option><option value="Data &amp; trust boundaries">Data &amp; trust boundaries</option><option value="Delegated authority">Delegated authority</option><option value="Evaluation &amp; test quality">Evaluation &amp; test quality</option><option value="Evidence &amp; observability">Evidence &amp; observability</option><option value="Generated artifact quality">Generated artifact quality</option><option value="Identity &amp; permissions">Identity &amp; permissions</option><option value="Operational autonomy &amp; recovery">Operational autonomy &amp; recovery</option><option value="Release &amp; production integrity">Release &amp; production integrity</option><option value="Requirements &amp; design">Requirements &amp; design</option><option value="Review accountability">Review accountability</option><option value="Untrusted instructions">Untrusted instructions</option></select></div><div id="stageWrapper"><label for="stage">SDLC stage</label><select id="stage"><option value="all">All stages</option><option value="Design &amp; planning">Design &amp; planning</option><option value="Coding &amp; tool execution">Coding &amp; tool execution</option><option value="Testing &amp; validation">Testing &amp; validation</option><option value="Review &amp; approval">Review &amp; approval</option><option value="Build &amp; release">Build &amp; release</option><option value="Production &amp; operations">Production &amp; operations</option></select></div><div><label for="relevance">AI relevance</label><select id="relevance"><option value="all">All types</option><option value="Agent-specific">Agent-specific</option><option value="AI-amplified">AI-amplified</option><option value="Foundational dependency">Foundational dependency</option></select></div><div class="stats" id="count" aria-live="polite"></div></div>
 <div class="note"><b>How to read:</b> Primary stage means where the illustrated failure originates. Additional stages are conditional; downstream consequences are not counted as additional failures. AI relevance is a scenario-specific interpretation. Safeguard options and tests are illustrative, not verified outcomes.</div>
-<div class="list" id="records"></div><p id="empty" hidden>No matching risks. Try a different term or domain.</p>
+<div class="list" id="records" role="table" aria-label="Risk register"></div><p id="empty" hidden>No matching risks. Try a different term or domain.</p>
 </main><footer class="foot"><div class="wrap">V3 library concept · Preview branch only. Record source: V2 illustrative risk catalog. All real controls and evidence require independent verification.</div> · <a href="./field-guide.html#methods">Methodology &amp; Sources</a></footer>
 <script src="./field-guide-session.js"></script><script src="./sdlc-risk-data.js"></script>
 <script>
@@ -48,17 +84,32 @@ const records=window.SDLCRiskRecords;
 const esc=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 const field=(label,value)=>'<div class="field"><b>'+esc(label)+'</b><p>'+esc(value)+'</p></div>';
 function card(r){
-const related=(window.FGSession?.domains?.[r.id]||[]);const assuranceLink=related.length?'<p class="small-note"><a href="./assurance.html?risk='+encodeURIComponent(r.id)+'#'+related[0]+'">Explore relevant assurance guidance →</a> · <a href="./assurance.html?risk='+encodeURIComponent(r.id)+'#investigation">Record evidence and a conclusion →</a></p>':'';
-const options='<ul>'+r.approaches.map(a=>'<li><strong>'+esc(a[0])+':</strong> '+esc(a[1])+'</li>').join('')+'</ul>';
-return '<article id="'+esc(r.id)+'"><header><div class="card-intro"><span class="kicker">'+esc(r.id)+' · '+esc(r.group)+'</span><h2>'+esc(r.title)+'</h2><div class="plain-risk"><strong>The Risk</strong><p>'+esc(r.plainEnglish)+'</p></div><span class="class-tag">'+esc(r.relevance)+'</span><div class="stage-tags">'+r.stages.map(st=>'<span class="stage-tag'+(st===r.primaryStage?' primary':'')+'">'+(st===r.primaryStage?'Origin: ':'Conditional: ')+esc(st)+'</span>').join('')+'</div></div></header>'+
-'<div class="quick-read"><div class="quick-question"><strong>Engineering question</strong><p>'+esc(r.challenge)+'</p></div><div class="quick-cols"><div><strong>Design option to compare</strong><p>'+esc(r.approaches[0]?.[0]||'Review alternatives')+': '+esc(r.approaches[0]?.[1]||'')+'</p></div><div><strong>Challenge the boundary</strong><p>'+esc(r.negativeTest)+'</p></div></div><div class="quick-links">'+assuranceLink+'</div></div>'+ 
-'<details><summary>Full technical reference · enforcement, tradeoffs, evidence &amp; response</summary><div class="content">'+
-'<section class="risk-section"><h3>01 · Why it matters</h3><p>'+esc(r.why)+'</p><div class="field"><b>Lifecycle mapping</b><p><strong>Primary failure stage:</strong> '+esc(r.primaryStage)+'</p>'+(r.otherApplicable.length?'<p><strong>Other applicable stages, if:</strong></p><ul>'+r.otherApplicable.map(x=>'<li><strong>'+esc(x.stage)+':</strong> '+esc(x.condition)+'</li>').join('')+'</ul>':'')+(r.downstreamEffects.length?'<p><strong>Possible downstream consequences:</strong> '+esc(r.downstreamEffects.join(', '))+'</p>':'')+'</div></section>'+
-'<section class="risk-section"><h3>02 · Engineering expectations</h3><div class="columns">'+field('Control objective',r.objective)+field('Effective enforcement boundary',r.securityBoundary)+'</div><div class="field"><b>Architecture alternatives and tradeoffs</b>'+options+'</div></section>'+
-'<section class="risk-section"><h3>03 · Challenge & testing</h3><p class="challenge"><strong>Decision-changing question:</strong> '+esc(r.challenge)+'</p><div class="columns">'+field('Inspect actual configuration',r.inspect)+field('Negative test',r.negativeTest)+'</div></section>'+
-'<section class="risk-section"><h3>04 · Evidence, monitoring & response</h3><div class="columns">'+field('Evidence to examine',r.evidence)+field('Monitoring',r.monitor)+field('Response if safeguard fails',r.respond)+'</div></section>'+
-'<section class="risk-section last"><h3>05 · Scenario and provenance</h3><p>'+esc(r.sourceStatement)+'</p><p class="small-note"><strong>Record origin:</strong> '+(r.type==='original'?'Existing V2 fictional PR approval catalog':'New V3 hypothetical SDLC scenario')+'.</p><p class="small-note"><strong>Reference categories:</strong> '+esc(r.refs.join(', '))+'. Not provision-level mappings or independently verified implementation evidence.</p>'+'<p class="small-note"><strong>Assessment limitation:</strong> The SDLC-wide assessment identifies potential relevance and investigation priorities; it does not assign a validated risk score.</p><a class="btn secondary" href="./sdlc-assessment.html">Explore SDLC-wide assessment</a>'+'</section>'+
-'</div></details></article>';
+ const related=(window.FGSession?.domains?.[r.id]||[]);
+ const assuranceLink=related.length?'<p class="small-note"><a href="./assurance.html?risk='+encodeURIComponent(r.id)+'#'+related[0]+'">Explore relevant assurance guidance →</a> · <a href="./assurance.html?risk='+encodeURIComponent(r.id)+'#investigation">Record evidence and a conclusion →</a></p>':'';
+ const options='<ul>'+r.approaches.map(a=>'<li><strong>'+esc(a[0])+':</strong> '+esc(a[1])+'</li>').join('')+'</ul>';
+ const prefix=esc(r.id)+'-';
+ const tabs=[
+ ['risk','Risk context','<p>'+esc(r.plainEnglish)+'</p><p>'+esc(r.why)+'</p><div class="field"><b>Lifecycle mapping</b><p><strong>Primary failure stage:</strong> '+esc(r.primaryStage)+'</p>'+(r.otherApplicable.length?'<p><strong>Other applicable stages, if:</strong></p><ul>'+r.otherApplicable.map(x=>'<li><strong>'+esc(x.stage)+':</strong> '+esc(x.condition)+'</li>').join('')+'</ul>':'')+(r.downstreamEffects.length?'<p><strong>Possible downstream consequences:</strong> '+esc(r.downstreamEffects.join(', '))+'</p>':'')+'</div>'],
+ ['design','Engineering design','<div class="columns">'+field('Control objective',r.objective)+field('Effective enforcement boundary',r.securityBoundary)+'</div><p class="challenge"><strong>Engineering question:</strong> '+esc(r.challenge)+'</p>'],
+ ['treatment','Risk treatment','<div class="columns">'+field('Exposure considerations',r.why)+field('Illustrative consequence',r.failure)+'</div><div class="field"><b>Architecture alternatives and tradeoffs</b>'+options+'</div><p class="small-note">Document the selected treatment, accountable decision owner, residual exposure, and rationale in the actual environment. This teaching record does not establish ownership, risk acceptance or a validated risk score.</p><a class="btn secondary" href="./sdlc-assessment.html">Explore SDLC-wide assessment</a>'],
+ ['testing','Challenge & testing','<p class="challenge"><strong>Decision-changing question:</strong> '+esc(r.challenge)+'</p><div class="columns">'+field('Inspect actual configuration',r.inspect)+field('Negative test',r.negativeTest)+'</div>'+assuranceLink],
+ ['monitor','Monitoring & response','<div class="columns">'+field('Evidence to examine',r.evidence)+field('Monitoring',r.monitor)+field('Response if safeguard fails',r.respond)+'</div>'+assuranceLink],
+ ['source','Scenario & sources','<p>'+esc(r.sourceStatement)+'</p><p class="small-note"><strong>Record origin:</strong> '+(r.type==='original'?'Existing V2 fictional PR approval catalog':'New V3 hypothetical SDLC scenario')+'.</p><p class="small-note"><strong>Provenance:</strong> '+esc(r.provenance)+'</p><p class="small-note"><strong>Reference categories:</strong> '+esc(r.refs.join(', '))+'. Not provision-level mappings or independently verified implementation evidence.</p><p class="small-note"><strong>Assessment limitation:</strong> The SDLC-wide assessment identifies potential relevance and investigation priorities; it does not assign a validated risk score.</p>']
+ ];
+ return '<article id="'+esc(r.id)+'" role="rowgroup"><div class="register-row" role="row"><div role="cell"><span class="kicker">'+esc(r.id)+' · '+esc(r.primaryStage)+'</span><h2>'+esc(r.title)+'</h2><span class="class-tag">'+esc(r.relevance)+'</span></div><div role="cell"><span class="mobile-label">Failure mechanism</span><p>'+esc(r.riskEvent)+'</p></div><div role="cell"><span class="mobile-label">Business consequence (illustrative)</span><p>'+esc(r.failure)+'</p></div><div role="cell"><button class="explore" type="button" aria-expanded="false" aria-controls="'+prefix+'details">Explore</button></div></div>'+
+ '<div class="detail-panel" id="'+prefix+'details" hidden><div class="tabs" role="tablist" aria-label="Explore '+esc(r.id)+'">'+tabs.map((t,i)=>'<button type="button" role="tab" id="'+prefix+t[0]+'-tab" aria-controls="'+prefix+t[0]+'-panel" aria-selected="'+(i===0)+'" tabindex="'+(i===0?'0':'-1')+'">'+esc(t[1])+'</button>').join('')+'</div>'+tabs.map((t,i)=>'<section role="tabpanel" id="'+prefix+t[0]+'-panel" aria-labelledby="'+prefix+t[0]+'-tab" tabindex="0"'+(i===0?'':' hidden')+'>'+t[2]+'</section>').join('')+'</div></article>';
+}
+function activate(article, tabId, focus=false){
+ const tabs=[...article.querySelectorAll('[role="tab"]')];
+ tabs.forEach(t=>{const on=t.id===tabId;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;article.querySelector('#'+t.getAttribute('aria-controls')).hidden=!on;if(on&&focus)t.focus();});
+}
+function showDetails(article,open){const b=article.querySelector('.explore');b.setAttribute('aria-expanded',String(open));b.textContent=open?'Close':'Explore';article.querySelector('.detail-panel').hidden=!open;}
+function bindCards(container){
+ container.querySelectorAll('article').forEach(a=>{
+  a.querySelector('.explore').addEventListener('click',()=>showDetails(a,a.querySelector('.detail-panel').hidden));
+  const tabs=[...a.querySelectorAll('[role="tab"]')];
+  tabs.forEach((t,i)=>{t.addEventListener('click',()=>activate(a,t.id));t.addEventListener('keydown',e=>{let next;if(e.key==='ArrowRight')next=(i+1)%tabs.length;else if(e.key==='ArrowLeft')next=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=tabs.length-1;else return;e.preventDefault();activate(a,tabs[next].id,true);});});
+ });
 }
 const stages=["Design & planning","Coding & tool execution","Testing & validation","Review & approval","Build & release","Production & operations"];
 
@@ -82,7 +133,7 @@ function matchesQuery(r,q){
 }
 function renderStages(){
  const box=document.getElementById('stageGrid'),active=document.getElementById('stage').value;
- box.innerHTML=stages.map((st,i)=>{
+ box.innerHTML='<button type="button" class="stage-button'+(active==='all'?' selected':'')+'" data-stage="all" aria-pressed="'+(active==='all')+'"><strong>All stages</strong></button>'+stages.map((st,i)=>{
   const primary=records.filter(r=>r.primaryStage===st).length;
   const conditional=records.filter(r=>r.otherApplicable.some(x=>x.stage===st)).length;
   return '<button type="button" class="stage-button'+(active===st?' selected':'')+'" data-stage="'+esc(st)+'" aria-pressed="'+(active===st)+'"><span class="stage-index">0'+(i+1)+'</span><strong>'+esc(st)+'</strong><small>'+primary+' origin · '+conditional+' conditional</small></button>';
@@ -101,54 +152,23 @@ function selected(){
  });
 }
 let lastDeepLink=null;
-const stageNameToId=st=>st.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'');
-function stageGroup(st,group){
- const id='stage-group-'+stageNameToId(st);
- const previews=group.slice(0,2).map(r=>'<li><strong>'+esc(r.id)+'</strong> · '+esc(r.title)+'</li>').join('');
- return '<details class="stage-cluster" id="'+id+'"><summary><span class="stage-cluster-heading">'+esc(st)+'</span><span class="stage-cluster-count">'+group.length+' primary scenarios</span>'+
-  '<ul class="stage-cluster-previews">'+previews+'</ul><span class="stage-cluster-action">Explore all '+group.length+' scenarios and technical details</span></summary>'+
-  '<div class="stage-cluster-content">'+group.map(card).join('')+'</div></details>';
-}
-function hasActiveFilters(){
- return document.getElementById('q').value.trim()!==''||document.getElementById('domain').value!=='all'||document.getElementById('stage').value!=='all'||document.getElementById('relevance').value!=='all';
-}
+function hasActiveFilters(){return document.getElementById('q').value.trim()!==''||document.getElementById('domain').value!=='all'||document.getElementById('stage').value!=='all'||document.getElementById('relevance').value!=='all';}
 function render(focusLink=false){
  const container=document.getElementById('records');
- const oldOpenCards=new Set([...container.querySelectorAll('article details[open]')].map(el=>el.closest('article')?.id).filter(Boolean));
- const oldGroups=new Set([...container.querySelectorAll('.stage-cluster[open]')].map(el=>el.id));
- const selectedRisks=selected();
+ const oldState=new Map([...container.querySelectorAll('article')].filter(a=>!a.querySelector('.detail-panel').hidden).map(a=>[a.id,a.querySelector('[role="tab"][aria-selected="true"]').id]));
  const targetRisk=(location.hash.slice(1)||new URLSearchParams(location.search).get('risk')||'').toUpperCase();
- const validRisk=/^R(?:0[1-9]|1\d|2[01])$/.test(targetRisk)&&records.some(r=>r.id===targetRisk);
- if(focusLink&&validRisk&&(!selectedRisks.some(r=>r.id===targetRisk))){
-  // Links from Assessment must not be hidden by a previous filter.
-  document.getElementById('q').value='';
-  document.getElementById('domain').value='all';
-  document.getElementById('stage').value='all';
-  document.getElementById('relevance').value='all';
- }
- const found=selected();
- const filtered=hasActiveFilters();
- if(filtered){container.innerHTML=found.map(card).join('');}
- else {
-  container.innerHTML=stages.map(st=>{
-   const group=found.filter(r=>r.primaryStage===st);
-   return group.length?stageGroup(st,group):'';
-  }).join('');
- }
- oldGroups.forEach(id=>{const group=document.getElementById(id);if(group)group.open=true;});
- oldOpenCards.forEach(id=>{const card=document.getElementById(id);if(card){const details=card.querySelector('details');if(details)details.open=true;const cluster=card.closest('.stage-cluster');if(cluster)cluster.open=true;}});
- if(focusLink&&validRisk){
-  const record=document.getElementById(targetRisk);
-  if(record){const cluster=record.closest('.stage-cluster');if(cluster)cluster.open=true;
-   const details=record.querySelector('details');if(details)details.open=true;
-   if(targetRisk!==lastDeepLink){lastDeepLink=targetRisk;requestAnimationFrame(()=>record.scrollIntoView({block:'start',behavior:'auto'}));}
-  }
- }
+ const validRisk=records.some(r=>r.id===targetRisk);
+ if(focusLink&&validRisk&&!selected().some(r=>r.id===targetRisk)){document.getElementById('q').value='';document.getElementById('domain').value='all';document.getElementById('stage').value='all';document.getElementById('relevance').value='all';}
+ const found=selected(),filtered=hasActiveFilters();
+ container.classList.add('register');
+ container.innerHTML='<div role="rowgroup"><div class="register-head" role="row"><div role="columnheader">Risk</div><div role="columnheader">Failure mechanism</div><div role="columnheader">Business consequence</div><div role="columnheader">Explore</div></div></div>'+found.map(card).join('');
+ bindCards(container);
+ oldState.forEach((tab,id)=>{const a=document.getElementById(id);if(a){showDetails(a,true);activate(a,tab);}});
+ if(focusLink&&validRisk){const a=document.getElementById(targetRisk);if(a){showDetails(a,true);if(targetRisk!==lastDeepLink){lastDeepLink=targetRisk;requestAnimationFrame(()=>a.scrollIntoView({block:'start',behavior:'auto'}));}}}
  document.getElementById('count').textContent=filtered?found.length+' of '+records.length+' matching records':records.length+' scenarios · 6 SDLC stages';
  document.getElementById('empty').hidden=found.length>0;
  renderStages();
 }
-
 document.getElementById('q').addEventListener('input',()=>render());
 document.getElementById('domain').addEventListener('change',()=>render());
 document.getElementById('stage').addEventListener('change',()=>render());
