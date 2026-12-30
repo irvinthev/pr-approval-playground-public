@@ -18,7 +18,7 @@ function evaluate(input){
  const add=(stage,status,reason)=>events.push({stage,status,reason});
  add('intake','RECORDED','Fictional PR at '+sha);
  if(definition.kind==='financial'){
-   const change=F.makeChange(definition.financialScenario,{sha,ci:x.ci!==false,reviewA:x.reviewA||'low',reviewB:x.reviewB||'low'});
+   const change=F.makeChange(definition.financialScenario,{sha,ci:Object.hasOwn(x,'ci')?x.ci:true,repoAllowlisted:Object.hasOwn(x,'repoAllowlisted')?x.repoAllowlisted:true,reviewA:Object.hasOwn(x,'reviewA')?x.reviewA:'low',reviewB:Object.hasOwn(x,'reviewB')?x.reviewB:'low'});
    const technical=F.assessTechnicalEligibility(change);
    const scope=F.assessFinancialImpact(change);
    const stale=!sha||!reviewedSha||sha!==reviewedSha;
