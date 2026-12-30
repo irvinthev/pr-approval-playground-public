@@ -133,15 +133,24 @@ function matchesQuery(r,q){
 }
 function renderStages(){
  const box=document.getElementById('stageGrid'),active=document.getElementById('stage').value;
+ // Stage definitions and counts are static; keep their DOM nodes and keyboard focus on filtering.
+ if(box.childElementCount){
+  box.querySelectorAll('button').forEach(btn=>{
+   const selected=btn.dataset.stage===active;
+   btn.classList.toggle('selected',selected);
+   btn.setAttribute('aria-pressed',String(selected));
+  });
+  return;
+ }
  box.innerHTML='<button type="button" class="stage-button'+(active==='all'?' selected':'')+'" data-stage="all" aria-pressed="'+(active==='all')+'"><strong>All stages</strong></button>'+stages.map((st,i)=>{
   const primary=records.filter(r=>r.primaryStage===st).length;
   const conditional=records.filter(r=>r.otherApplicable.some(x=>x.stage===st)).length;
   return '<button type="button" class="stage-button'+(active===st?' selected':'')+'" data-stage="'+esc(st)+'" aria-pressed="'+(active===st)+'"><span class="stage-index">0'+(i+1)+'</span><strong>'+esc(st)+'</strong><small>'+primary+' origin · '+conditional+' conditional</small></button>';
  }).join('');
- box.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{
+ box.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',event=>{
   document.getElementById('stage').value=btn.dataset.stage;
   render();
-  document.getElementById('records').scrollIntoView({behavior:'smooth',block:'start'});
+  if(event.detail>0)document.getElementById('records').scrollIntoView({behavior:'smooth',block:'start'});
  }));
 }
 function selected(){
