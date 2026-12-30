@@ -114,20 +114,35 @@ async function runCase(label, path, viewportName, viewport, scenario) {
       check(await rows.count()===0 && await page.locator('#empty').isVisible(),'Search empty state failed');
       await page.goto(new URL('v2/risk-control-library.html#R14',base).toString(),{waitUntil:'networkidle'});
       check(await page.locator('#R14-details').isVisible() && await rows.count()===21,'Direct risk link did not restore expanded context');
+      await page.locator('#R14').getByRole('tab',{name:'Challenge & testing',exact:true}).click();
+      await Promise.all([page.waitForURL('**/assurance.html?risk=R14#AS-03'),page.locator('#R14').getByRole('link',{name:'Explore relevant assurance guidance →'}).click()]);
+      check(await page.locator('#AS-03').evaluate(el=>el.open && el.closest('.assurance-cluster').open),'Assurance domain did not open');
+      check(await page.locator('#investigation-context').innerText().then(t=>t.includes('R14')),'Assurance risk context lost');
+      await page.locator('#AS-03').getByRole('link',{name:'R14',exact:true}).click();
+      await page.waitForURL('**/risk-control-library.html?risk=R14#R14');
+      check(await page.locator('#R14-details').isVisible(),'Assurance return did not expand R14');
       await page.locator('#q').fill('R14');
       check(await page.locator('#R14-details').isVisible(),'Expanded risk context not preserved in a matching filter');
       await page.locator('#q').fill('');
       for(const stage of ['Design & planning','Coding & tool execution','Testing & validation','Review & approval','Build & release','Production & operations']){
-        await page.locator('#stageGrid button').filter({hasText:stage}).click();
+        const button=page.locator('#stageGrid button').filter({hasText:stage});
+        await button.focus();
+        await page.keyboard.press(stage==='Design & planning'?'Enter':'Space');
         check(await rows.count()>0 && await rows.count()<21,'Stage filter failed: '+stage);
+        check(await button.evaluate(el=>document.activeElement===el && el.getAttribute('aria-pressed')==='true'),'Keyboard stage focus lost: '+stage);
+        await page.keyboard.press('Tab');
+        check(await page.evaluate(()=>document.activeElement && document.activeElement!==document.body && document.activeElement.matches('#stageGrid button, #q, #domain, #stage, #relevance')),'Tab after stage filter left filter controls: '+stage);
       }
-      await page.getByRole('button',{name:'All stages',exact:true}).click();
+      const allStages=page.getByRole('button',{name:'All stages',exact:true});
+      await allStages.focus();
+      await page.keyboard.press('Enter');
+      check(await allStages.evaluate(el=>document.activeElement===el && el.getAttribute('aria-pressed')==='true'),'Keyboard focus lost when clearing stages');
       check(await rows.count()===21,'All stages did not reset register');
       await page.locator('#relevance').selectOption('Agent-specific');
       check(await rows.count()===7,'Relevance filter failed');
       await page.locator('#relevance').selectOption('all');
       check(await rows.count()===21,'Clear relevance failed');
-      checks.push('21 IDs, six contextual tabs, keyboard selection, assurance deep link, search/empty state, direct risk deep link, six stages, relevance filter, responsive column count');
+      checks.push('21 IDs, six contextual tabs, keyboard selection, assurance R14→AS-03→R14 navigation, search/empty state, direct risk deep link, six keyboard stage selections and forward Tab, relevance filter, responsive column count');
     }
     // Public worked-assessment gallery: exercise each scenario/view/stage
     // with real browser interactions before producing review screenshots.
