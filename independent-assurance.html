@@ -141,14 +141,27 @@ details.field-deep-dive>section{margin:0 14px 16px}
 <header id="main-content" tabindex="-1" class="assurance-hero">
 <span class="simple-eyebrow">ASSURANCE / A PRACTICAL FIELD GUIDE</span>
 <h1>What can management demonstrate—and what must we independently establish?</h1>
-<p class="simple-lead">Start with six control domains, apply a four-step independent challenge method, then investigate one illustrative change from eligibility through production. The evidence—not the model score—determines the conclusion.</p>
+<p class="simple-lead">Understand how AI changes the questions assurance must ask, then apply an independent challenge method to six control domains. The evidence—not the model score—determines the conclusion.</p>
 
 
 
-<nav class="assurance-hero-actions" aria-label="Assurance starting points"><a href="#assurance-control-explorer" class="assurance-primary-action">Investigate a control →</a><a href="./rcm-view.html#download-current-rcm" class="assurance-secondary-action">View RCM & downloads →</a></nav></header>
+<nav class="assurance-hero-actions" aria-label="Assurance starting points"><a href="#assurance-control-explorer" class="assurance-primary-action">Explore assurance objectives →</a><a href="./rcm-view.html#download-current-rcm" class="assurance-secondary-action">View RCM & downloads →</a></nav></header>
+<section class="simple-block"><span class="simple-eyebrow">01 / RETHINKING ASSURANCE</span><h2>Approval is not the same as justified reliance.</h2><p>Traditional assurance techniques remain relevant. AI adds variability in judgment, delegated authority and potentially correlated failures. The question is not simply whether a review occurred, but what the evidence establishes about the decision and the system enforcing it.</p><div style="overflow-x:auto"><table style="width:100%;text-align:left;border-collapse:collapse"><thead><tr><th scope="col">Conventional question</th><th scope="col">Expanded assurance question</th></tr></thead><tbody><tr><td>Was the change approved?</td><td>Was the decision informed, authorized and enforced?</td></tr><tr><td>Did the control execute?</td><td>Did it behave correctly under relevant conditions?</td></tr><tr><td>Did reviewers agree?</td><td>Could they share a failure mechanism?</td></tr><tr><td>Did the sample pass?</td><td>What does it establish about behavior across inputs and conditions?</td></tr></tbody></table></div></section>
+<section class="simple-block"><span class="simple-eyebrow">02 / HOW TO THINK ABOUT AI ASSURANCE</span><h2>Distinguish capability, authority and operation.</h2><h3>Capability — can AI perform the task?</h3><p>Assess decision quality using representative, independently adjudicated cases, repeated runs where relevant, error severity and correlated failures. Agreement alone is neither validation nor authorization.</p><h3>Authority — can AI exceed its permitted boundaries?</h3><p>Challenge permissions, policy enforcement, escalation and bypass paths. A capable model does not automatically deserve broader authority.</p><h3>Operation — did the governed process work as intended?</h3><p>Evaluate actual decisions, configuration history, change lineage, exceptions and evidence completeness. Management remains accountable for the process.</p><p><strong>Example:</strong> Two AI reviewers may miss a critical dependency, yet an independently enforced eligibility rule may prevent release. Model performance and system-level safeguards require distinct evidence. This is an illustration, not an observed outcome.</p></section>
+<section class="fg-assurance-method" id="fg-assurance-method" aria-labelledby="fg-assurance-title" style="margin:26px 0;padding:22px;border:1px solid #416071;border-radius:13px;background:#0d2230">
+<span class="simple-eyebrow">03 / THE INDEPENDENT ASSURANCE METHOD</span>
+<h2 id="fg-assurance-title">Four steps from management’s claim to an evidence-supported conclusion</h2>
+<ol style="display:grid;gap:12px;padding-left:22px">
+<li><strong>Management demonstrates:</strong> name the owner, authorized population, decision rule, reviewer capabilities, and enforcement authority.</li>
+<li><strong>Challenge the boundary:</strong> test prohibited scope, mismatched policy, false-low-risk cases, reviewer disagreement, privileged bypass, stale approval and release mismatch.</li>
+<li><strong>Collect complete evidence:</strong> independently establish the change population; link revision, eligibility policy, AI decisions, approver identity, required checks, merge, build and deployed artifact.</li>
+<li><strong>Reach a bounded conclusion:</strong> describe what is demonstrated, partially demonstrated, contradicted or not established. An illustrative control matrix is not operating evidence.</li>
+</ol>
+</section>
+
 <section class="assurance-control-explorer" id="assurance-control-explorer" aria-labelledby="ace-title">
  <div class="ace-head">
-  <div><span class="simple-eyebrow">01 / INVESTIGATE A CONTROL BOUNDARY</span><h2 id="ace-title">Six control domains. One assurance method.</h2>
+  <div><span class="simple-eyebrow">04 / ASSURANCE OBJECTIVES</span><h2 id="ace-title">Six control domains. What must we establish?</h2>
   <p>Choose one boundary to compare the intended safeguard, independent testing, supporting evidence, and limits of reliance.</p></div>
   <a class="ace-map-link" href="./assurance-control-map.svg" download="AI-SDLC-Assurance-Control-Map.svg">Download full control map ↗</a>
  </div>
@@ -160,41 +173,29 @@ details.field-deep-dive>section{margin:0 14px 16px}
   <button type="button" data-domain="authorization" aria-pressed="false"><span>05</span><strong>Authorization</strong></button>
   <button type="button" data-domain="monitoring" aria-pressed="false"><span>06</span><strong>Monitoring</strong></button>
  </div>
- <p class="fg-assurance-order" style="margin:10px 0;color:#bdd0da">Start with the six domains below. The four-step method and worked case follow the control explorer; the full matrix builder remains a separate optional tool.</p><div class="ace-selected-scenario"><span class="ace-kicker" id="ace-selected-label">SELECTED / POLICY ENFORCEMENT</span><h3 id="ace-investigation-question" aria-live="polite">Can a protected change bypass the eligibility gate?</h3></div><p class="assurance-sequence">MANAGEMENT DEMONSTRATES → INDEPENDENT CHALLENGE → EVIDENCE → CONCLUSION</p><div class="ace-selected" id="ace-selected" aria-live="polite">
+ <p class="fg-assurance-order" style="margin:10px 0;color:#bdd0da">Apply the method to a domain. These illustrative objectives address related risks; they are not a mandatory control universe.</p><div class="ace-selected-scenario"><span class="ace-kicker" id="ace-selected-label">SELECTED / POLICY ENFORCEMENT</span><h3 id="ace-investigation-question" aria-live="polite">Can a protected change bypass the eligibility gate?</h3></div><p class="assurance-sequence">MANAGEMENT DEMONSTRATES → INDEPENDENT CHALLENGE → EVIDENCE → CONCLUSION</p><div class="ace-selected" id="ace-selected" aria-live="polite">
   <div class="ace-management"><span class="ace-kicker">MANAGEMENT DEMONSTRATES</span><h3>Show the actual safeguard</h3><p class="ace-control-name" id="ace-management-title">Deterministic policy enforcement</p><p id="ace-management-description">Apply versioned eligibility rules before AI review.</p></div>
   <div class="ace-test" aria-label="Corresponding independent assurance test"><span class="ace-kicker">INDEPENDENT CHALLENGE</span><h3>Attempt to break the boundary</h3><p class="ace-control-name" id="ace-test-title">Negative testing and bypass attempts</p><p id="ace-test-description">Challenge excluded, stale and unknown revisions.</p></div>
   <div class="ace-evidence"><span class="ace-kicker">EVIDENCE TO EVALUATE</span><h3>Tie the result to the exact change</h3><p id="ace-evidence-description">Effective policy, rule inputs, decision logs and rejected attempts.</p><p class="ace-evidence-criteria">Assess population coverage, source integrity, corroboration, and exact revision and policy binding—not simply whether records exist.</p></div>
   <div class="ace-outcome"><span class="ace-kicker">ASSURANCE CONCLUSION</span><h3>What is supportable?</h3><p><strong>Not established.</strong> This is a proposed test; actual execution, control configuration and results require independent verification.</p></div>
   <div class="ace-links" id="ace-links"><a href="./control-matrix.html#control-D01">Control example</a><a href="./rcm-view.html#download-current-rcm">Proposed RCM</a><a href="./engineering-blueprint.html#rr02-negative-test">Run negative test</a></div>
  </div>
- <div class="ace-rcm-crosswalk" id="ace-rcm-crosswalk" aria-labelledby="ace-rcm-title">
+ <details><summary>Supporting RCM crosswalk</summary><div class="ace-rcm-crosswalk" id="ace-rcm-crosswalk" aria-labelledby="ace-rcm-title">
   <span class="ace-kicker">PROPOSED RCM CROSSWALK / 15 CONTROLS</span>
   <h3 id="ace-rcm-title">What proposed controls relate to this domain?</h3>
   <p class="ace-rcm-note">Control names and primary SDLC stages come from the 15-control RCM. Grouping controls into these six domains is an illustrative association, not a change to their RCM ownership or formal stage assignment.</p>
   <div id="ace-rcm-list" class="ace-rcm-list" aria-live="polite"></div>
   <p class="ace-rcm-stages" id="ace-rcm-stages"></p>
  </div>
- <details class="ace-crosscut-disclosure"><summary>Explore cross-cutting assurance: change management, testing and operating effectiveness</summary><div class="ace-crosscut" aria-labelledby="ace-crosscut-title">
+ </details><details class="ace-crosscut-disclosure"><summary>Explore cross-cutting assurance: change management, testing and operating effectiveness</summary><div class="ace-crosscut" aria-labelledby="ace-crosscut-title">
   <span class="ace-kicker">CROSS-CUTTING ASSURANCE / APPLIES TO EVERY DOMAIN</span>
   <h3 id="ace-crosscut-title">Change management · Testing &amp; validation · Operating effectiveness</h3>
   <div id="ace-crosscut-cards" class="ace-crosscut-cards" aria-live="polite"></div>
  </div></details>
  <div class="ace-footer"><span id="ace-progress">Domain 3 of 6</span><div><button type="button" id="ace-previous">← Previous</button><button type="button" id="ace-next">Next domain →</button></div></div>
  <p class="ace-disclaimer">Illustrative control-to-test relationships, not executed tests or observed control outcomes. Validate applicability, configuration, and evidence in the actual environment.</p>
-</section><section class="fg-assurance-method" id="fg-assurance-method" aria-labelledby="fg-assurance-title" style="margin:26px 0;padding:22px;border:1px solid #416071;border-radius:13px;background:#0d2230">
-<span class="simple-eyebrow">02 / METHOD AFTER THE SIX DOMAINS</span>
-<h2 id="fg-assurance-title">Four steps from management’s claim to an evidence-supported conclusion</h2>
-<ol style="display:grid;gap:12px;padding-left:22px">
-<li><strong>Management demonstrates:</strong> name the owner, authorized population, decision rule, reviewer capabilities, and enforcement authority.</li>
-<li><strong>Challenge the boundary:</strong> test prohibited scope, mismatched policy, false-low-risk cases, reviewer disagreement, privileged bypass, stale approval and release mismatch.</li>
-<li><strong>Collect complete evidence:</strong> independently establish the change population; link revision, eligibility policy, AI decisions, approver identity, required checks, merge, build and deployed artifact.</li>
-<li><strong>Reach a bounded conclusion:</strong> describe what is demonstrated, partially demonstrated, contradicted or not established. An illustrative control matrix is not operating evidence.</li>
-</ol>
-<h3>Nondeterministic reviewers require different evidence</h3>
-<p>A single repeatable-looking answer cannot prove AI reviewer quality. Assess a representative, independently adjudicated test set, multiple runs where relevant, false-low-risk mistakes by severity, common-mode failures between reviewers, shifts after model or prompt changes, and real operating outcomes. Model agreement is neither validation nor authorization. Explain uncertainty rather than claiming that the next evaluation will be correct.</p>
-<p><strong>Worked investigation:</strong> follow CASE-SHARED-01, a small shared-library change with uncertain financial dependencies. Ask whether the exclusion map was complete, which authority approved the exact revision, and whether production received the authorized artifact. <a href="./ai-sdlc-risk.html?risk=RR-02#risk-explorer">Start with the failure question</a> or <a href="./rcm-view.html">open the separate RCM tool</a>.</p>
-</section>
-<section class="fg-worked-investigation" id="fg-worked-investigation" aria-labelledby="fg-invest-title" style="margin:24px 0;padding:20px;border:1px solid #416071;border-radius:12px;background:#0d2230">
+</section><section class="simple-block"><span class="simple-eyebrow">05 / PRACTITIONER RESOURCES</span><h2>Apply what you have learned.</h2><p>Use these resources when planning or executing an engagement.</p><div class="simple-actions"><a href="./assurance-procedures-reference.html">Detailed testing library →</a><a href="./auditor-view.html#billing-challenge-lab">Challenge Lab →</a><a href="./rcm-view.html">Supporting RCM →</a><a href="./ai-sdlc-risk.html#risk-explorer">Related risks →</a></div></section>
+<details class="assurance-support-expanded"><summary>Optional deeper analysis, worked investigations and framework references</summary><section class="fg-worked-investigation" id="fg-worked-investigation" aria-labelledby="fg-invest-title" style="margin:24px 0;padding:20px;border:1px solid #416071;border-radius:12px;background:#0d2230">
 <span class="simple-eyebrow">03 / WORKED INVESTIGATION</span>
 <h2 id="fg-invest-title">CASE-SHARED-01: Can a small library change be approved and released safely?</h2>
 <p>Illustrative test fixture, not observed production evidence: a small shared-library PR starts at <code>example-sha-A</code>; the impact map lacks a potential financial dependency. Two model reviewers offer advisory findings. Before release, a new revision <code>example-sha-B</code> enters the pipeline. The examiner must not infer that any simulated control actually operated.</p>
@@ -347,6 +348,7 @@ details.field-deep-dive>section{margin:0 14px 16px}
 <section class="simple-block" id="worked-example-library"><div class="simple-eyebrow">WORK THROUGH THE EVIDENCE</div><h2>Four situations. Two perspectives.</h2><p>Change a condition to compare Engineering evidence with Assurance conclusions.</p><div class="simple-actions"><a href="./auditor-view.html?example=standard#worked-examples">Standard approval →</a><a href="./auditor-view.html?example=dependency#worked-examples">Hidden billing dependency →</a><a href="./auditor-view.html?example=policy#worked-examples">Who can change the rules? →</a><a href="./auditor-view.html?example=population#worked-examples">Missing deployment →</a></div></section>
 
 </div></details>
+</details>
 <footer class="site-footer"><nav aria-label="Chapter navigation"><a href="./continuous-monitoring.html">← Monitoring &amp; Operations</a><a href="./ai-sdlc-risk.html">Review the AI operating model →</a></nav><p class="simple-footer">Fictional reference model. Nothing on this page establishes production control effectiveness, SOX compliance or external-auditor reliance.</p></footer>
 </article></main>
 <script>
