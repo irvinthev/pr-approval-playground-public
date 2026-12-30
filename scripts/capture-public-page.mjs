@@ -135,6 +135,7 @@ async function runCase(label, path, viewportName, viewport, scenario) {
       check(await rows.count()===7,'Relevance filter failed');
       await page.locator('#relevance').selectOption('all');
       check(await rows.count()===21,'Clear relevance failed');
+      if(await page.locator('#R14-details').isHidden())await page.locator('#R14 .explore').click();
       await page.locator('#R14').getByRole('tab',{name:'Challenge & testing',exact:true}).click();
       await Promise.all([page.waitForURL('**/assurance.html?risk=R14#AS-03'),page.locator('#R14').getByRole('link',{name:'Explore relevant assurance guidance →'}).click()]);
       check(await page.locator('#AS-03').evaluate(el=>el.open && el.closest('.assurance-cluster').open),'Assurance domain did not open');
