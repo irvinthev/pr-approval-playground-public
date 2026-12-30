@@ -37,8 +37,8 @@
   }
   function assessTechnicalEligibility(change) {
     const reasons = [];
-    if (!change.ci) reasons.push('Required CI has not passed for this revision.');
-    if (change.repoAllowlisted === false) reasons.push('Repository is outside the automated approval allowlist.');
+    if (change.ci !== true) reasons.push('Required CI has not passed for this revision.');
+    if (change.repoAllowlisted !== true) reasons.push('Repository is outside the automated approval allowlist.');
     if (change.reviewA !== 'low' || change.reviewB !== 'low') reasons.push('Both simulated review results must be low for this route.');
     return {eligible: reasons.length === 0, reasons};
   }
@@ -75,7 +75,9 @@
   }
   function resolveAuthorization(technical, financial, change, approval) {
     if(![change.sha,change.author,financial.mappingVersion,financial.policyVersion].every(v=>typeof v==='string'&&!!v.trim()))return {allowed:false,route:'UNRESOLVED',reason:'Required revision, actor or policy/mapping identity is missing.'};
-    if (!technical.eligible) return {allowed: false, route: 'BLOCKED', reason: technical.reasons.join(' ')};
+    const rawEligibility = assessTechnicalEligibility(change);
+    if (!rawEligibility.eligible) return {allowed: false, route: 'BLOCKED', reason: rawEligibility.reasons.join(' ')};
+    if (!technical || technical.eligible !== true) return {allowed: false, route: 'BLOCKED', reason: (technical?.reasons || ['Technical eligibility evidence is missing.']).join(' ')};
     if (financial.status === 'UNRESOLVED') return {allowed: false, route: 'UNRESOLVED', reason: financial.reason};
     if (financial.requiredRole) {
       const identity = v => typeof v==='string' && !!v.trim();
@@ -86,7 +88,7 @@
     return {allowed: true, route: 'AUTOMATION_ELIGIBLE', reason: 'All modeled requirements are satisfied; this is simulated eligibility only.'};
   }
   function makeChange(id, overrides = {}) {
-    return {...scenarios[id], scenario: id, author: 'demo-contributor', sha: 'demo-revision-1', ci: true, reviewA: 'low', reviewB: 'low', ...overrides};
+    return {...scenarios[id], scenario: id, author: 'demo-contributor', sha: 'demo-revision-1', ci: true, repoAllowlisted: true, reviewA: 'low', reviewB: 'low', ...overrides};
   }
   function approve(change, financial, actor = 'demo-independent-reviewer', role = financial.requiredRole) {
     return {actor, role, sha: change.sha, mappingVersion: financial.mappingVersion, policyVersion: financial.policyVersion};
