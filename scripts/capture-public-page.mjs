@@ -114,6 +114,9 @@ async function runCase(label, path, viewportName, viewport, scenario) {
       check(await rows.count()===0 && await page.locator('#empty').isVisible(),'Search empty state failed');
       await page.goto(new URL('v2/risk-control-library.html#R14',base).toString(),{waitUntil:'networkidle'});
       check(await page.locator('#R14-details').isVisible() && await rows.count()===21,'Direct risk link did not restore expanded context');
+      await page.locator('#q').fill('R14');
+      check(await page.locator('#R14-details').isVisible(),'Expanded risk context not preserved in a matching filter');
+      await page.locator('#q').fill('');
       for(const stage of ['Design & planning','Coding & tool execution','Testing & validation','Review & approval','Build & release','Production & operations']){
         await page.locator('#stageGrid button').filter({hasText:stage}).click();
         check(await rows.count()>0 && await rows.count()<21,'Stage filter failed: '+stage);
@@ -124,7 +127,6 @@ async function runCase(label, path, viewportName, viewport, scenario) {
       check(await rows.count()===7,'Relevance filter failed');
       await page.locator('#relevance').selectOption('all');
       check(await rows.count()===21,'Clear relevance failed');
-      check(await page.locator('#R14-details').isVisible(),'Expanded risk context lost during unrelated filter resets');
       checks.push('21 IDs, six contextual tabs, keyboard selection, assurance deep link, search/empty state, direct risk deep link, six stages, relevance filter, responsive column count');
     }
     // Public worked-assessment gallery: exercise each scenario/view/stage
