@@ -34,12 +34,13 @@ function evaluateCase(c){
  add('mapping',scope.status==='UNRESOLVED'?'UNKNOWN':'PASS',scope.reason,['dependency-map:'+String(mappingVersion)]);
  function check(field){const r=c.technical[field];return !r?'PENDING':!identity(r.revision)?'UNKNOWN':r.revision!==revision?'FAIL':r.status!=='PASS'?'FAIL':!identity(r.recordId)?'UNKNOWN':field!=='ci'&&(!identity(r.actor)||!identity(r.modelVersion)||!identity(r.promptVersion))?'UNKNOWN':'PASS';}
  for(const field of ['ci','reviewA','reviewB']){const status=check(field);add(field,status,status==='PASS'?'Evidence matches '+revision:status==='FAIL'?'Failed or stale '+field+' evidence.':'Current '+field+' evidence is missing or incomplete.',c.technical[field]?.recordId?[c.technical[field].recordId]:[]);}
- const technical=F.assessTechnicalEligibility({...change,ci:check('ci')==='PASS',reviewA:check('reviewA')==='PASS'?'low':null,reviewB:check('reviewB')==='PASS'?'low':null});
+ const evaluatedChange={...change,ci:check('ci')==='PASS',reviewA:check('reviewA')==='PASS'?'low':null,reviewB:check('reviewB')==='PASS'?'low':null};
+ const technical=F.assessTechnicalEligibility(evaluatedChange);
  const approval=c.authorizations.at(-1)||null;
  const authIdentity=approval&&[approval.actor,approval.role,approval.sha,approval.mappingVersion,approval.policyVersion,approval.recordId,approval.rationale].every(identity);
  const authCurrent=authIdentity&&approval.sha===revision&&approval.mappingVersion===mappingVersion&&approval.policyVersion===policyVersion;
  const authAuthority=authIdentity&&approval.actor==='demo-independent-reviewer'&&approval.actor!==c.change.author&&approval.role===scope.requiredRole;
- const authDecision=F.resolveAuthorization(technical,scope,change,authCurrent&&authAuthority?approval:null);
+ const authDecision=F.resolveAuthorization(technical,scope,evaluatedChange,authCurrent&&authAuthority?approval:null);
  let authorizationStatus=!approval?'REQUIRED':!authIdentity?'INCOMPLETE':!authCurrent?'STALE':!authAuthority?'INVALID':authDecision.allowed?'VALID':'WITHHELD';
  add('independent-authorization',authorizationStatus==='VALID'?'PASS':authorizationStatus==='REQUIRED'?'PENDING':authorizationStatus==='INCOMPLETE'?'UNKNOWN':'FAIL',authorizationStatus==='VALID'?'Independent authorization matches revision and applicable versions.':authorizationStatus==='STALE'?'Prior authorization is retained but invalid for the current revision or versions.':'Protected financial scope requires qualified independent authorization.',approval?.recordId?[approval.recordId]:[]);
  const policyStatus=aggregate(predicates);
