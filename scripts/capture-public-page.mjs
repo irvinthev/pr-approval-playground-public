@@ -82,6 +82,51 @@ async function runCase(label, path, viewportName, viewport, scenario) {
     check((await page.locator('h1').count()) > 0, label + ': missing primary heading');
 
     const checks = ['HTTP ' + response.status(), 'h1 present'];
+    if (path.split('?')[0] === 'v2/risk-control-library.html') {
+      const rows=page.locator('#records article');
+      check(await rows.count()===21,'Risk register must show all 21 rows by default');
+      for(let i=1;i<=21;i++){
+        const r=page.locator('#R'+String(i).padStart(2,'0'));
+        check(await r.count()===1,'Missing or duplicate risk '+i);
+        check(await r.locator('h2').isVisible(),'Risk title hidden '+i);
+        check(await r.locator('.register-row [role="cell"]').count()===4,'Risk row shape '+i);
+        check(await r.locator('[role="tab"]').count()===6,'Risk tab inventory '+i);
+      }
+      const r14=page.locator('#R14'),treatment=r14.getByRole('tab',{name:'Risk treatment',exact:true});
+      check(await r14.locator('.detail-panel').isHidden(),'Risk details should begin collapsed');
+      await r14.locator('.explore').click();
+      check(await r14.locator('.detail-panel').isVisible(),'Explore button failed');
+      await treatment.click();
+      check(await treatment.getAttribute('aria-selected')==='true','Risk treatment tab failed');
+      check(await r14.getByRole('tabpanel',{name:'Risk treatment',exact:true}).isVisible(),'Treatment panel hidden');
+      await treatment.press('ArrowRight');
+      check(await r14.getByRole('tab',{name:'Challenge & testing',exact:true}).getAttribute('aria-selected')==='true','Arrow key tab navigation failed');
+      check(await r14.getByRole('tabpanel',{name:'Challenge & testing',exact:true}).isVisible(),'Challenge panel hidden');
+      check(await r14.getByRole('link',{name:'Explore relevant assurance guidance →'}).getAttribute('href')==='./assurance.html?risk=R14#AS-03','Contextual assurance link changed');
+      const grid=await r14.locator('.register-row').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
+      check(grid===(viewportName==='mobile'?1:4),'Unexpected risk register layout columns '+grid);
+      const width=await page.evaluate(()=>({viewport:innerWidth,document:document.documentElement.scrollWidth,body:document.body.scrollWidth}));
+      check(Math.max(width.document,width.body)-width.viewport<=2,'Expanded risk has horizontal overflow');
+      await capture(page,label+'-risk-expanded',response,[...checks,'21 distinct default risks, six tabs, risk treatment, keyboard arrow, assurance link and responsive layout']);
+      await page.locator('#q').fill('stale approval');
+      check(await page.locator('#R04').isVisible() && await rows.count()<21,'Risk search failed');
+      await page.locator('#q').fill('nothingmatches123');
+      check(await rows.count()===0 && await page.locator('#empty').isVisible(),'Search empty state failed');
+      await page.goto(new URL('v2/risk-control-library.html#R14',base).toString(),{waitUntil:'networkidle'});
+      check(await page.locator('#R14-details').isVisible() && await rows.count()===21,'Direct risk link did not restore expanded context');
+      for(const stage of ['Design & planning','Coding & tool execution','Testing & validation','Review & approval','Build & release','Production & operations']){
+        await page.locator('#stageGrid button').filter({hasText:stage}).click();
+        check(await rows.count()>0 && await rows.count()<21,'Stage filter failed: '+stage);
+      }
+      await page.getByRole('button',{name:'All stages',exact:true}).click();
+      check(await rows.count()===21,'All stages did not reset register');
+      await page.locator('#relevance').selectOption('Agent-specific');
+      check(await rows.count()===7,'Relevance filter failed');
+      await page.locator('#relevance').selectOption('all');
+      check(await rows.count()===21,'Clear relevance failed');
+      check(await page.locator('#R14-details').isVisible(),'Expanded risk context lost during unrelated filter resets');
+      checks.push('21 IDs, six contextual tabs, keyboard selection, assurance deep link, search/empty state, direct risk deep link, six stages, relevance filter, responsive column count');
+    }
     // Public worked-assessment gallery: exercise each scenario/view/stage
     // with real browser interactions before producing review screenshots.
     if (path.split('?')[0] === 'explore-scenarios.html') {
