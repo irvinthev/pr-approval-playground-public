@@ -82,6 +82,40 @@ async function runCase(label, path, viewportName, viewport, scenario) {
     check((await page.locator('h1').count()) > 0, label + ': missing primary heading');
 
     const checks = ['HTTP ' + response.status(), 'h1 present'];
+    if (path === 'v2/field-guide.html') {
+      const words=(await page.locator('body').innerText()).trim().split(/\s+/).length;
+      check(words<=2000,'V2 Field Guide exceeds 2,000 initially visible words: '+words);
+      check(await page.locator('[data-method-step]').count()===6,'Six methodology steps must remain visible');
+      for(const id of ['journey','what-changes','design','business-case','program-governance','segmented-autonomy','evidence','autonomy-assessment-method','methods'])
+        check(await page.locator('#'+id).count()===1,'Missing Field Guide anchor '+id);
+      check(await page.getByText('Program control objectives',{exact:true}).locator('..').evaluate(el=>!el.open),'Reference detail should be collapsed by default');
+      checks.push('Initial visible word count: '+words+'; six methodology steps; existing deep links; collapsed program reference');
+    }
+    if (path === 'v2/assurance.html') {
+      await page.goto(new URL('v2/sdlc-assessment.html',base).toString(),{waitUntil:'networkidle'});
+      await page.locator('#decision-example').click();
+      const recordLink=page.locator('a[href="./risk-control-library.html#R01"]:visible').first();
+      await recordLink.waitFor({state:'visible'});
+      await recordLink.click();
+      await page.waitForURL('**/risk-control-library.html#R01');
+      check(await page.locator('#R01-details').isVisible(),'Assessment did not restore R01 context');
+      await page.locator('#R01').getByRole('tab',{name:'Challenge & testing',exact:true}).click();
+      await page.locator('#R01').getByRole('link',{name:'Explore relevant assurance guidance →'}).click();
+      await page.waitForURL('**/assurance.html?risk=R01#AS-01');
+      check(await page.locator('#AS-01').evaluate(el=>el.open && el.closest('.assurance-cluster').open),'Assurance did not open selected domain');
+      check(await page.locator('#AS-01 .as-example').first().innerText().then(t=>t.includes('Investigating R01')),'Missing scenario-specific assurance context');
+      await page.locator('#AS-01').getByRole('link',{name:'Detailed testing procedures →'}).click();
+      await page.waitForURL('**/assurance-testing.html?risk=R01#AS-01');
+      check(await page.locator('#AS-01 .as-example').first().innerText().then(t=>t.includes('Investigating R01')),'Testing lost scenario context');
+      await page.locator('#AS-01').getByRole('link',{name:'Return to assurance objective'}).click();
+      await page.waitForURL('**/assurance.html?risk=R01#AS-01');
+      check(await page.locator('#evidence-risk').inputValue()==='R01','Returning from testing lost the selected risk');
+      await page.locator('#AS-01').getByRole('link',{name:'Return to R01 in the Risk Library'}).click();
+      await page.waitForURL('**/risk-control-library.html?risk=R01#R01');
+      check(await page.locator('#R01-details').isVisible(),'Return to risk did not reopen R01');
+      await page.goto(url,{waitUntil:'networkidle'});
+      checks.push('Fictional PR: Assessment → Risk R01 → Assurance AS-01 → detailed testing → Assurance selected evidence risk → Risk R01');
+    }
     if (path.split('?')[0] === 'v2/risk-control-library.html') {
       const rows=page.locator('#records article');
       check(await rows.count()===21,'Risk register must show all 21 rows by default');
