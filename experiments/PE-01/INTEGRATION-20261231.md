@@ -1,0 +1,10 @@
+# PE-01 integration refresh — 2026-12-31
+
+Status: isolated review candidate; PE-01 acceptance passes; full regression blocked by pre-existing editorial assertion. No merge or release.
+
+- Current main base: `7b765ff97070716f025eaf45fbc2951aeade34cd` (PR #246; 24 commits after prior base `8873f44c9a0649ef26c41d1ca0a8f90f0ddab0a3`).
+- Prior reviewed integration: `a5119c1f1807a953a0365c470ba006ffec913109`. Its eight PE-01 files were carried byte-for-byte into this branch; prior evidence retained. The three source file blobs at the old and latest main were identical. All editorial, V2, root and existing test artifacts remain as on current main.
+- Code/test commit: `7b99c88d280c38784145be59330bd50876d7238c`. Evidence-only tip before this record: `793ea1f9800708e5a2c9632907db8493c1606726`.
+- [GitHub Actions run 52989585514](https://github.com/irvinthev/pr-approval-playground-public/actions/runs/52989585514), job 164068516081: exact checkout verified; syntax validation passed. Full suite: 443 passed / 444, 1 failed, 0 cancelled/skipped/todo. Four PE-01 subtests (119–122) passed including all 12 frozen actual-engine vectors. New risk UX tests were retained.
+- Exception: existing `tests/site-navigation.test.js:160` expects /Six control domains\. One assurance method\./i in `independent-assurance.html`. Current main's heading is “Six control domains. What must we establish?” Both page and test have identical blobs on main and this candidate (a74d2987465a27c2a39054c2fd25b2e49cfe1953 and 1ba8b10204c5f03e1f17573fbe550ba018fc3063). Direct inspection demonstrates the same assertion cannot pass on base; no claim of a fully executed main baseline suite. Editorial owner to reconcile separately; do not silently restore heading or weaken tests.
+- Candidate contains only PE-01 code, tests and provenance changes. No new experiment. Release remains blocked pending complete regression, independent challenge and appropriate review/approval. Synthetic vectors are not production effectiveness or independent assurance.
