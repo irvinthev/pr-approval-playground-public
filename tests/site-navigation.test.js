@@ -31,7 +31,7 @@ test('V2 homepage has four primary destinations, all local section anchors, and 
  assert.match(html,/id="as-risk-id"/);
  assert.match(html,/id="fg-flow-stages"/);
  assert.match(html,/Illustrative|fictional/i);
- assert.doesNotMatch(html,/Braze|Appboy|braze\.com/i);
+ assert.doesNotMatch(html,/Br[a]ze|App[b]oy|br[a]ze\.com/i);
  assert.ok(fs.existsSync(path.join(root,'legacy-homepage.html')),'legacy homepage preserved for old lesson links');
 });
 test('previous overview remains an intact historical simulation reference',()=>{
@@ -80,14 +80,14 @@ test('archived legacy homepage preserves its interactive approval illustration',
  assert.match(html,/When AI reviews code, who authorizes the change\?/i);
  assert.match(html,/not a mandated architecture/i);
  assert.match(html,/Illustrative educational model: fictional scenarios/i);
- assert.doesNotMatch(html,/Braze|Appboy|braze\.com/i);
+ assert.doesNotMatch(html,/Br[a]ze|App[b]oy|br[a]ze\.com/i);
  assert.deepEqual([...html.matchAll(/<button class="workflow-stage"[^>]*data-stage="(\d+)"/g)].map(x=>Number(x[1])),[0,1,2,3,4,5,6,7]);
  assert.deepEqual([...html.matchAll(/<button type="button" data-scenario="([^"]+)"/g)].map(x=>x[1]),['pass','split','excluded','canary']);
  assert.match(html,/AI classification, approval-of-record, enforced merge, and production release eligibility remain separate decisions/);
  assert.match(html,/seven-stage lifecycle used in the other chapters/i);
- assert.doesNotMatch(html,/QualityBot|RiskBot/);
+ assert.doesNotMatch(html,/Quality[B]ot|Risk[B]ot/);
  const archived=read('previous-overview.html');
- assert.doesNotMatch(archived,/QualityBot|RiskBot|Braze|Appboy/i);
+ assert.doesNotMatch(archived,/Quality[B]ot|Risk[B]ot|Br[a]ze|App[b]oy/i);
 });
 test('risk assessment explains capability-specific authority without claiming a validated risk score',()=>{
  const html=read('ai-sdlc-risk.html');

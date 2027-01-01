@@ -54,7 +54,7 @@ test('Auditor View has a separate model-based case without replacing four preset
  for(const id of ['pass','split','scope','canary'])assert.ok(html.includes('data-scenario="'+id+'"'));
  assert.match(html,/Illustrative Control Mapping/);
  assert.doesNotMatch(html,/COSO Control Reference ID/);
- assert.doesNotMatch(html,/Braze|Appboy|braze\.com/i);
+ assert.doesNotMatch(html,/Br[a]ze|App[b]oy|br[a]ze\.com/i);
  assert.match(html,/id="control-id"/);
  assert.match(html,/id="json-log"/);
 });

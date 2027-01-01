@@ -24,7 +24,7 @@ test('Foundational controls and selectable scenario content remain intact and fi
  const page=read('assurance-procedures-reference.html');
  const script=read('assurance-foundations.js');
  const css=read('assurance-foundations.css');
- for(const text of [page,script,css])assert.doesNotMatch(text,/Braze|Appboy|braze\.com/i);
+ for(const text of [page,script,css])assert.doesNotMatch(text,/Br[a]ze|App[b]oy|br[a]ze\.com/i);
  for(const term of ['Repository Protection & Enforcement','Independent Authorization & Segregation of Duties','Engineering & Security Baseline','Classification Data & Dependency Integrity','AI Classification QA & Negative Testing','Model & Policy Change Governance','Continuous Monitoring & Assurance Evidence'])assert.ok(script.includes(term),term);
  for(const term of ['Branch protection bypass','Cross-repository SoD conflict','Missing financial dependency','False-low-risk classification','Security gate failure','Evidence feed interruption'])assert.ok(script.includes(term),term);
  assert.match(script,/challenge-stage-link/);

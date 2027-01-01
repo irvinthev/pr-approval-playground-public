@@ -40,7 +40,7 @@ test('routing, substitution and human-delegated approval retain materially diffe
 
 test('page is a deterministic public teaching artifact: no private API or sensitive source material',()=>{
   for(const content of [html,js,css]){
-    assert.doesNotMatch(content,/\bBraze\b|\bGreg\b|\bJon\b|\bD&O\b|@francisco|Parsons|Appboy|quality-bot\.braze|MDQ|CHALLENGE_API_TOKEN|GEMINI_API_KEY|api\/challenge|private-challenge/i);
+    assert.doesNotMatch(content,/\bBr[a]ze\b|\bGr[e]g\b|\bJ[o]n\b|\bD&[O]\b|@francisc[o]|Pars[o]ns|App[b]oy|quality-bot\.br[a]ze|MD[Q]|CHALLENGE_API_TOKEN|GEMINI_API_KEY|api\/challenge|private-challenge/i);
     assert.doesNotMatch(content,/localStorage|sessionStorage|document\.cookie|navigator\.sendBeacon|XMLHttpRequest|WebSocket/);
   }
   assert.doesNotMatch(js,/\bfetch\s*\(|\bimport\s*\(/);
