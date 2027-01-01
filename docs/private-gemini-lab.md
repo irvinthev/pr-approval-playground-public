@@ -20,7 +20,7 @@ Provide a responsive, mobile-first **private test page** for Gemini-backed scena
 - Same-origin API only, bounded scenario and follow-up length.
 - No durable chat history or multiuser account model. Past turns remain **caller-provided text**, not authenticated model history.
 - Vercel protection alone is not a public user authentication architecture. Shared test token must not be distributed; no production model keys, per-user quotas, hard cost cap, or abuse prevention are in place.
-- Google's Gemini **free-tier data-use terms** mean fictional/public-safe material only. Do not submit real Braze materials.
+- Google's Gemini **free-tier data-use terms** mean fictional/public-safe material only. Do not submit real employer materials.
 - Citation IDs and URLs are validated by the backend against the canonical catalog; **semantic relevance is not automatically verified**.
 
 ## Acceptance

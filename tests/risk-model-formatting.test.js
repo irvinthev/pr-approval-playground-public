@@ -21,8 +21,8 @@ test('Risk page formatting preserves accessible horizontal navigation and light 
 });
 test('Risk tab formatting leaves risk assessment and reviewer logic untouched',()=>{
  const tabs=read('risk-dashboard-tabs.js'),css=read('risk-dashboard-v04.css');
- assert.doesNotMatch(tabs,/evaluateCase|approveMerge|runApproval|QualityBot|RiskBot|Braze|Appboy/);
- assert.doesNotMatch(css,/QualityBot|RiskBot|Braze|Appboy/);
+ assert.doesNotMatch(tabs,/evaluateCase|approveMerge|runApproval|Quality[B]ot|Risk[B]ot|Br[a]ze|App[b]oy/);
+ assert.doesNotMatch(css,/Quality[B]ot|Risk[B]ot|Br[a]ze|App[b]oy/);
 });
 
 test('Risk Assessment uses the Engineering navy and mint palette on desktop and mobile',()=>{

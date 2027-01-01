@@ -30,7 +30,7 @@ The workbook deliberately contains 10 source metadata records, 21 *selected* fra
 2. **Reference facts:** Exact NIST AI RMF subcategory IDs (e.g. MEASURE 2.1), OWASP versioned IDs, or source-specific topics.
 3. **Relationship judgments:** All eleven mapping rows are `proposed-for-review` and `Pending`, with rationale and a qualified support label.
 4. **Control implementation:** Not tested. The existing RCM and evaluator maintain their own statuses.
-5. **Confidentiality:** Restricted Cursor SOC 2 vendor assurance and confidential Braze configuration are excluded from every repository source and spreadsheet row.
+5. **Confidentiality:** Restricted Cursor SOC 2 vendor assurance and confidential employer configuration are excluded from every repository source and spreadsheet row.
 
 ## Important source distinctions
 

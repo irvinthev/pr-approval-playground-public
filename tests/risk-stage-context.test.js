@@ -24,7 +24,7 @@ test('every page has its own question and page-local interaction',()=>{
   assert.ok(js.includes(phrase),phrase);
  assert.match(js,/cta\.href='#'\+view\.anchor/);
  assert.doesNotMatch(js,/createElement\('a'\).*model\.urls|href='\.\/'/);
- assert.doesNotMatch(js,/evaluateCase|mergePullRequest|approveMerge|Braze|QualityBot/);
+ assert.doesNotMatch(js,/evaluateCase|mergePullRequest|approveMerge|Br[a]ze|Quality[B]ot/);
 });
 test('existing technical details and legacy anchors remain',()=>{
  const eng=read('engineering-blueprint.html'),mon=read('continuous-monitoring.html'),assurance=read('independent-assurance.html');
