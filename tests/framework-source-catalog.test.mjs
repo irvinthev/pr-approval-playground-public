@@ -19,7 +19,7 @@ test('pilot maps only source-qualified preexisting safeguards',()=>{
 });
 test('no restricted third-party assurance report or employer content',()=>{
  const body=JSON.stringify(c).toLowerCase();
- assert.ok(!body.includes('soc 2'));assert.ok(!body.includes('anysphere'));assert.ok(!body.includes('br[a]ze'));assert.ok(!body.includes('cursor'));
+ assert.ok(!body.includes('soc 2'));assert.ok(!body.includes('anysphere'));assert.doesNotMatch(body,/br[a]ze/);assert.ok(!body.includes('cursor'));
 });
 test('NIST Cyber AI is explicitly a preliminary draft',()=>{
  const source=c.sources.find(s=>s.id==='NIST-CYBER-AI-8596-IPRD');
